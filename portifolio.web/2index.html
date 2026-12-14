@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="pt-br" data-bs-theme="dark">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Portifolio 0.2 do Rex</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Metal+Mania&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        .ajuste-scroll {
+            scroll-margin-top: 88px;
+        }
+
+        .navbar .nav-link {
+            transition: color 0.2s ease;
+        }
+
+        .navbar .nav-link:hover,
+        .navbar .nav-link:focus {
+            color: var(--bs-primary);
+        }
+
+        .hero-section {
+            min-height: 480px;
+            display: flex;
+            align-items: center;
+            background:
+                linear-gradient(rgba(255, 255, 255, 0.76), rgba(255, 255, 255, 0.76)),
+                url("herois.png.jpg") center / cover no-repeat;
+        }
+
+        .hero-section h1 {
+            font-family: "Metal Mania", sans-serif;
+            letter-spacing: 0.02em;
+        }
+
+        .timeline {
+            position: relative;
+        }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            top: 18px;
+            left: 16.67%;
+            right: 16.67%;
+            height: 2px;
+            background-color: var(--bs-primary);
+        }
+
+        .timeline-marker {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            place-items: center;
+            width: 36px;
+            height: 36px;
+            margin: 0 auto 1rem;
+            border-radius: 50%;
+            background-color: var(--bs-primary);
+            color: #fff;
+            font-weight: 700;
+        }
+
+        @media (max-width: 767.98px) {
+            .timeline::before {
+                display: none;
+            }
+        }
+
+        html[data-bs-theme="dark"] .hero-section {
+            background-image:
+                linear-gradient(rgba(18, 18, 18, 0.78), rgba(18, 18, 18, 0.78)),
+                url("herois.png.jpg");
+        }
+
+        html[data-bs-theme="dark"] .btn-outline-dark {
+            --bs-btn-color: var(--bs-body-color);
+            --bs-btn-border-color: var(--bs-secondary-color);
+            --bs-btn-hover-color: var(--bs-body-bg);
+            --bs-btn-hover-bg: var(--bs-body-color);
+            --bs-btn-hover-border-color: var(--bs-body-color);
+        }
+
+        html[data-bs-theme="dark"] .navbar-toggler-icon {
+            filter: invert(1);
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <nav class="navbar bg-body navbar-expand-lg py-4 sticky-top">
+
+        <div class="container">
+
+            <a class="navbar-brand fw-bold" href=""><span class="text-info">𝕽𝖊𝖝</span> Castro </a>
+
+            <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav ms-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Início</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#estatisticas">O que já sei</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#sobre-mim">Sobre mim</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="habilidades.html">Habilidades</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#trajetoria">Trajetória</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://github.com/Kakartes">Contato</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="btn btn-primary" href="#projetos">Projetos</a>
+                    </li>
+
+                </ul>
+            </div>
+
+            <button class="btn btn-outline-primary btn-sm p-2 ms-lg-2" id="theme-toggle" type="button"
+                aria-label="Ativar modo claro" title="Ativar modo claro">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M21 14.2A8.5 8.5 0 0 1 9.8 3 8.5 8.5 0 1 0 21 14.2Z"></path>
+                </svg>
+            </button>
+
+        </div>
+
+    </nav>
+
+    <!-- SEÇÃO DO HERÓI -->
+    <section class="hero-section">
+
+        <div class="container">
+
+            <div class="row py-5 align-items-center">
+
+                <div class="col-lg-7">
+                    <h1 class="display-3 lh-1">
+                        Coisas que construí <span class="text-info">enquanto aprendia!</span>
+                    </h1>
+
+                    <p class="lead mt-4">Sou estudante de Desenvolvimento de Sistemas no IFPR. Aqui estão os projetos
+                        que criei ao longo do curso.</p>
+
+                    <div class="mt-5 d-flex gap-3 flex-wrap">
+
+                        <a class="btn btn-primary btn-lg px-4" href="#projetos">Ver meus projetos</a>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SEÇÃO DE ESTATÍSTICAS -->
+    <section class="py-5 ajuste-scroll" id="estatisticas">
+
+        <div class="container">
+            <div class="row text-center g-4">
+                <span class="text-info">TECNOLOGIAS EXPLORADAS:</span>
+                
+
+                <div class="col-6 col-md-3">
+                    <img src="css.png" alt="CSS" class="img-fluid mb-2" style="height: 3rem; width: auto;">
+                    
+                </div>
+
+                <div class="col-6 col-md-3">
+                    <img src="por.png" alt="PORTUGOL" class="img-fluid mb-2" style="height: 3rem; width: auto;">
+                
+                </div>
+
+                <div class="col-6 col-md-3">
+                    <img src="icone-html-bleue.png" alt="HTML" class="img-fluid mb-2" style="height: 3rem; width: auto;">
+                
+                </div>
+
+                <div class="col-6 col-md-3">
+                    <img src="php.png" alt="PHP" class="img-fluid mb-2" style="height: 3rem; width: auto;">
+          
+                </div>
+
+                 <div class="col-6 col-md-3">
+                    <img src="mysql.png" alt="MYSQL" class="img-fluid mb-2" style="height: 3rem; width: auto;">
+          
+                </div>
+
+                 <div class="col-6 col-md-3">
+                    <img src="arted.png" alt="DISIGN" class="img-fluid mb-2" style="height: 3rem; width: auto;">
+          
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+
+    <!-- MINHA TRAJETÓRIA -->
+    <section class="py-5 ajuste-scroll bg-body-tertiary" id="trajetoria">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold">Minha trajetória</h2>
+                <p class="text-secondary lead">Alguns passos importantes da minha formação e dos meus projetos.</p>
+            </div>
+
+            <div class="row g-4 timeline">
+                <div class="col-md-4">
+                    <div class="timeline-marker" aria-hidden="true">01</div>
+                    <article class="card h-100 border-0 shadow-sm">
+                        <div class="card-body">
+                            <h3 class="h4 card-title fw-bold">Ingresso no IFPR</h3>
+                            <p class="card-text text-secondary mb-0">Início da formação em Técnico em Desenvolvimento de Sistemas e contato com a área da tecnologia.</p>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="timeline-marker" aria-hidden="true">02</div>
+                    <article class="card h-100 border-0 shadow-sm">
+                        <div class="card-body">
+                            <h3 class="h4 card-title fw-bold">Primeiros projetos acadêmicos</h3>
+                            <p class="card-text text-secondary mb-0">Desenvolvimento dos primeiros trabalhos utilizando HTML, CSS, lógica de programação e outras ferramentas.</p>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="timeline-marker" aria-hidden="true">03</div>
+                    <article class="card h-100 border-0 shadow-sm">
+                        <div class="card-body">
+                            <span class="badge rounded-pill text-bg-info mb-2">Destaque recente</span>
+                            <h3 class="h4 card-title fw-bold">Construindo meu portfólio</h3>
+                            <p class="card-text text-secondary mb-0">Organização dos projetos, desenvolvimento de páginas web e apresentação dos conhecimentos adquiridos durante o curso.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJETOS -->
+    <section class="py-5 ajuste-scroll" id="projetos">
+
+        <div class="container">
+            <div class="text-center">
+                <h2 class="display-5 fw-bold">O que eu desenvolvi</h2>
+                <p class="text-secondary lead">
+                    Projetos acadêmicos, feitos do zero, durante as aulas - Com muitos erros, acertos e muita vontade de
+                    aprender!
+                </p>
+            </div>
+
+            <!-- CARDS DE PROJETOS -->
+            <div class="row">
+
+                <!-- PROJETO 1 -->
+                <div class="col-md-6 col-lg-4 mb-4"> <!-- BREAKPOINTS -->
+
+                    <div class="card">
+
+
+                        <div class="card-body">
+
+                            <span class="badge rounded-pill text-bg-primary mb-3">Projeto</span>
+
+                            <h4 class="card-title fw-bold">Site do Itaipu Parquetec</h4>
+
+                            <p class="card-text text-secondary my-4">Clone do site do Parquetec realizado para fins de
+                                estudo em desenvolvimento web.</p>
+
+                            <div class="d-flex gap-3">
+                                <a href="https://github.com/Kakartes/atividadeWeb-itaipuParquetec"
+                                    class="btn btn-primary flex-fill">Ver site</a>
+
+                                <a href="https://github.com/Kakartes" class="btn btn-outline-dark ">Github</a>
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- PROJETO 2 -->
+                <div class="col-md-6 col-lg-4 mb-4"> <!-- BREAKPOINTS -->
+
+                    <div class="card">
+
+
+                        <div class="card-body">
+
+                            <span class="badge rounded-pill text-bg-primary mb-3">Projeto</span>
+
+                            <h4 class="card-title fw-bold">Pokedex</h4>
+
+                            <p class="card-text text-secondary my-4">Site de uma "pokedex" ou seja envolvendo pokemon realizado para fins de
+                                estudo em desenvolvimento web.</p>
+
+                            <div class="d-flex gap-3">
+                                <a href="https://github.com/Kakartes/web.atividade-pokedex.html"
+                                    class="btn btn-primary flex-fill">Ver site</a>
+
+                                <a href="https://github.com/Kakartes" class="btn btn-outline-dark ">Github</a>
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- PROJETO 3 -->
+                <div class="col-md-6 col-lg-4 mb-4"> <!-- BREAKPOINTS -->
+
+                    <div class="card">
+
+
+
+                        <div class="card-body">
+
+                            <span class="badge rounded-pill text-bg-primary mb-3">Projeto</span>
+
+                            <h4 class="card-title fw-bold">Formulário web</h4>
+
+                            <p class="card-text text-secondary my-4">Um formulario de preencher com informações pessoais realizado para fins de
+                                estudo em desenvolvimento web.</p>
+
+                            <div class="d-flex gap-3">
+                                <a href="https://github.com/Kakartes/Atividade.formularioWeb"
+                                    class="btn btn-primary flex-fill">Ver site</a>
+
+                                <a href="https://github.com/Kakartes" class="btn btn-outline-dark ">Github</a>
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- SOBRE MIM -->
+    <section class="py-5 ajuste-scroll" id="sobre-mim">
+
+        <div class="container">
+            <div class="row align-items-center g-5">
+                
+                <!-- IMAGEM -->
+                <div class="col-lg-6">
+                    
+                    <img src="foto.jpeg" class="img-fluid rounded-4 shadow" alt="">
+
+                </div>
+
+                <!-- TEXTO -->
+                <div class="col-lg-6 text-center">
+
+                    <h3 class="h4 fw-bold mb-3">
+                        Sou um estudante dedicado.<br>
+                        Programando meu próprio <span class="text-info">caminho!</span>
+                    </h3>
+
+                    <p class="text-secondary mb-2">Tenho facilidade com criatividade, interpretação e desenvolvimento de ideias, além de interesse por tecnologia, programação e literatura. Sou uma pessoa curiosa, que gosta de aprender coisas novas e explorar diferentes áreas do conhecimento.</p>
+
+                    <a class="btn btn-primary btn-sm" href="fora-da-escola.html">FORA DA ESCOLA!</a>
+
+                </div>
+
+            </div>
+        </div>
+        
+    </section>
+
+    <!-- RODAPÉ -->
+    <footer class="bg-primary text-white py-5">
+
+        <div class="container">
+            <marquee behavior="scroll" direction="left">
+                💙Professor me da um A porfavor  <span>💙</span>
+            </marquee>
+        </div>
+
+    </footer>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const themeToggle = document.getElementById("theme-toggle");
+        const sunIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>';
+        const moonIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 14.2A8.5 8.5 0 0 1 9.8 3 8.5 8.5 0 1 0 21 14.2Z"></path></svg>';
+
+        themeToggle.addEventListener("click", () => {
+            const nextTheme = document.documentElement.getAttribute("data-bs-theme") === "dark" ? "light" : "dark";
+            const nextAction = nextTheme === "dark" ? "escuro" : "claro";
+
+            document.documentElement.setAttribute("data-bs-theme", nextTheme);
+            themeToggle.innerHTML = nextTheme === "light" ? sunIcon : moonIcon;
+            themeToggle.setAttribute("aria-label", `Ativar modo ${nextAction}`);
+            themeToggle.title = `Ativar modo ${nextAction}`;
+        });
+    </script>
+</body>
+
+</html>
